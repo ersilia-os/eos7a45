@@ -24,12 +24,12 @@ Last packaged on 2026-11-19.
 ### Output
 - **Output Dimension:** `1`
 - **Output Consistency:** `Fixed`
-- **Interpretation:** Predicted catalogue price in US dollars per mmol, higher values marking a more expensive compound.
+- **Interpretation:** Natural logarithm of the predicted catalogue price in US dollars per mmol, ln(USD/mmol); higher values mark a more expensive compound, and exp(value) gives the price in USD/mmol.
 
 Below are the **Output Columns** of the model:
 | Name | Type | Direction | Description |
 |------|------|-----------|-------------|
-| coprinet | float | high | Predicted price of the molecule |
+| coprinet | float | high | Natural logarithm of the predicted price of the molecule in USD per mmol |
 
 
 ### Source and Deployment
