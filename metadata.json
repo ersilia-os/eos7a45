@@ -20,7 +20,7 @@
     ],
     "Output Dimension": 1,
     "Output Consistency": "Fixed",
-    "Interpretation": "Predicted catalogue price in US dollars per mmol, higher values marking a more expensive compound.",
+    "Interpretation": "Natural logarithm of the predicted catalogue price in US dollars per mmol, ln(USD/mmol); higher values mark a more expensive compound, and exp(value) gives the price in USD/mmol.",
     "Tag": [
         "Price",
         "Compound generation",
