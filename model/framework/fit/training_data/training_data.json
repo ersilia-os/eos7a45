@@ -1,0 +1,31 @@
+{
+  "eos_id": "eos7a45",
+  "slug": "coprinet-molecule-price",
+  "task": "Annotation",
+  "subtask": "Property calculation or prediction",
+  "ml_task": "regression",
+  "status": "unreleased",
+  "caveat": "The training data, priced in-stock compounds from the commercial Mcule catalogue (over 6 million before the train, validation and test split), was never published. The file in the October record is what the paper calls its test set, so no data is stored.",
+  "licence_note": "No training data is stored, so no licence is recorded. The catalogue belongs to Mcule, a commercial vendor. The October record gave MIT AND NOASSERTION for the authors' test file: MIT is the licence of the code repository, and no terms were found for the Mcule prices.",
+  "label_origin": "measured",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "endpoints": [
+    {
+      "name": "coprinet",
+      "status": "unreleased",
+      "reason_code": "commercial",
+      "reason": "Sanchez-Garcia et al. trained on a random split of the more than 6 million in-stock compounds of the Mcule catalogue, with prices of March 2021. Mcule is a commercial vendor and the authors published only their test set.",
+      "dataset_url": "https://mcule.com/",
+      "evidence": "Paper (doi 10.1039/d2dd00071g), Methods, Datasets and Data availability; the README of github.com/oxpig/CoPriNet; the checkpoint in the Hub is the same file (git blob 8e53c54) as data/models/trained_inStock/.../epoch=238-step=1295857.ckpt in that repository.",
+      "confidence": "high",
+      "note": "The label was the natural logarithm of the price in USD per mmol, computed from the best catalogue price of 1 g of compound (USD per g x exact molecular weight / 1000). The paper's test set, a random part of the same catalogue (99,957 compounds, USD per g), is not recorded as training data: https://github.com/oxpig/CoPriNet/blob/df7ad80/data/testData/test_set_PC.csv. Molecules with elements other than C, N, O, F, P, S, Cl and Br, or with fewer than 3 or more than 60 atoms, were skipped. Whether the test set was fully held out is not certain: the authors' own predictions have a mean error of 0.15 on it, against 0.14 on training and 0.24 on validation data in their log. The paper dates the prices to March 2021, but the README names a catalogue file dated 210616."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README, manifest.csv and coverage.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
